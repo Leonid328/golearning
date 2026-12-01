@@ -1,0 +1,63 @@
+=======================================================
+LAB B1: RAGAS Eval на Churn-Поясненнях
+        samples=10  threshold=0.85
+=======================================================
+
+🔑 OK: провайдер=ollama, модель=llama3.2:1b готова на http://127.0.0.1:11435
+
+📂 Завантажено 10 churn-пояснень
+
+⏳ Запускаємо RAGAS через провайдер 'ollama' + локальні embeddings (≈30–50с)...
+/app/labs/common/ragas_backend.py:202: LangChainDeprecationWarning: The class `HuggingFaceEmbeddings` was deprecated in LangChain 0.2.2 and will be removed in 1.0. An updated version of the class exists in the langchain-huggingface package and should be used instead. To use it run `pip install -U langchain-huggingface` and import as `from langchain_huggingface import HuggingFaceEmbeddings`.
+  hf = HuggingFaceEmbeddings(model_name=model_name)
+   [asyncio] Using selector: EpollSelector
+Evaluating:   0%|          | 0/40 [00:00<?, ?it/s]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:   2%|▎         | 1/40 [00:43<28:25, 43.74s/it]Evaluating:   5%|▌         | 2/40 [01:03<18:55, 29.89s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:   8%|▊         | 3/40 [01:46<22:08, 35.90s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  10%|█         | 4/40 [02:15<19:45, 32.94s/it]Evaluating:  12%|█▎        | 5/40 [02:23<13:56, 23.89s/it]Evaluating:  15%|█▌        | 6/40 [02:30<10:21, 18.27s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  18%|█▊        | 7/40 [02:59<11:56, 21.71s/it]Evaluating:  20%|██        | 8/40 [03:07<09:11, 17.23s/it]Evaluating:  22%|██▎       | 9/40 [03:10<06:44, 13.04s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  25%|██▌       | 10/40 [03:39<08:58, 17.97s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  28%|██▊       | 11/40 [04:24<12:34, 26.01s/it]Evaluating:  30%|███       | 12/40 [04:28<09:01, 19.36s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  32%|███▎      | 13/40 [04:57<10:01, 22.29s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  35%|███▌      | 14/40 [05:35<11:41, 26.96s/it]Evaluating:  38%|███▊      | 15/40 [05:39<08:23, 20.14s/it]Evaluating:  40%|████      | 16/40 [06:39<12:50, 32.12s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  42%|████▎     | 17/40 [07:18<13:07, 34.22s/it]Evaluating:  45%|████▌     | 18/40 [07:22<09:15, 25.24s/it]Evaluating:  48%|████▊     | 19/40 [07:29<06:54, 19.72s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  50%|█████     | 20/40 [08:06<08:18, 24.92s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  52%|█████▎    | 21/40 [08:35<08:13, 25.98s/it]Evaluating:  55%|█████▌    | 22/40 [08:42<06:08, 20.47s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  57%|█████▊    | 23/40 [09:20<07:15, 25.63s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  60%|██████    | 24/40 [09:49<07:07, 26.71s/it]Evaluating:  62%|██████▎   | 25/40 [09:59<05:25, 21.73s/it]Evaluating:  65%|██████▌   | 26/40 [10:03<03:49, 16.38s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  68%|██████▊   | 27/40 [10:31<04:19, 19.96s/it]Evaluating:  70%|███████   | 28/40 [10:39<03:14, 16.22s/it]Evaluating:  72%|███████▎  | 29/40 [10:44<02:23, 13.01s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  75%|███████▌  | 30/40 [11:13<02:57, 17.71s/it]Evaluating:  78%|███████▊  | 31/40 [11:18<02:04, 13.85s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  80%|████████  | 32/40 [11:47<02:26, 18.32s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  82%|████████▎ | 33/40 [12:22<02:44, 23.46s/it]Evaluating:  85%|████████▌ | 34/40 [12:26<01:45, 17.66s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  88%|████████▊ | 35/40 [13:12<02:10, 26.16s/it]Evaluating:  90%|█████████ | 36/40 [13:17<01:18, 19.70s/it]Evaluating:  92%|█████████▎| 37/40 [14:15<01:33, 31.10s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  95%|█████████▌| 38/40 [14:59<01:10, 35.16s/it]Evaluating:  98%|█████████▊| 39/40 [15:07<00:26, 26.97s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating: 100%|██████████| 40/40 [15:50<00:00, 31.85s/it]Evaluating: 100%|██████████| 40/40 [15:50<00:00, 23.77s/it]
+💾 Контрольна точка збережена: /app/results/lab_b1_results.csv
+
+📊 Результати RAGAS:
+──────────────────────────────────────────────────
+  🟢  faithfulness                : nan
+  🔴  answer_relevancy            : 0.0675
+  🟢  context_recall              : nan
+  🟢  context_precision           : 1.0000
+──────────────────────────────────────────────────
+     Overall mean                : 0.5337
+
+🚨 Топ-5 галюцинацій (найнижча faithfulness):
+customer_id  faithfulness  answer_relevancy  churn_prob
+ 6738-RARQO           NaN          0.089544         1.0
+ 5623-CSXZV           NaN          0.084185         1.0
+ 7525-BQFZN           NaN          0.060206         1.0
+ 6085-DSGVD           NaN          0.000000         1.0
+ 8779-RECBN           NaN          0.098576         1.0
+
+📋 Найгірше пояснення: faithfulness недоступний для цієї моделі.
+
+=======================================================
+❌ EVAL GATE FAILED  faithfulness=nan < 0.85
+   → PR було б заблоковано у CI!
+   → Worst customers: 6738-RARQO, 5623-CSXZV, 7525-BQFZN, 6085-DSGVD, 8779-RECBN
+=======================================================
+
+📊 Графік  : http://localhost:8888/lab_b1_ragas_results.png
+📁 CSV     : /app/results/lab_b1_results.csv

@@ -1,0 +1,34 @@
+=======================================================
+LAB B1: RAGAS Eval на Churn-Поясненнях
+        samples=10  threshold=0.85
+=======================================================
+
+🔑 OK: провайдер=ollama, модель=llama3.2:1b готова на http://127.0.0.1:11435
+
+📂 Завантажено 10 churn-пояснень
+
+⏳ Запускаємо RAGAS через провайдер 'ollama' + локальні embeddings (≈30–50с)...
+/app/labs/common/ragas_backend.py:201: LangChainDeprecationWarning: The class `HuggingFaceEmbeddings` was deprecated in LangChain 0.2.2 and will be removed in 1.0. An updated version of the class exists in the langchain-huggingface package and should be used instead. To use it run `pip install -U langchain-huggingface` and import as `from langchain_huggingface import HuggingFaceEmbeddings`.
+  hf = HuggingFaceEmbeddings(model_name=model_name)
+   [asyncio] Using selector: EpollSelector
+Evaluating:   0%|          | 0/40 [00:00<?, ?it/s]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:   2%|▎         | 1/40 [01:23<54:12, 83.41s/it]Evaluating:   5%|▌         | 2/40 [01:33<25:33, 40.35s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:   8%|▊         | 3/40 [02:03<21:50, 35.42s/it]Evaluating:  10%|█         | 4/40 [02:11<14:48, 24.69s/it]Evaluating:  12%|█▎        | 5/40 [02:18<10:45, 18.44s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  15%|█▌        | 6/40 [02:49<12:48, 22.59s/it]Evaluating:  18%|█▊        | 7/40 [02:57<09:45, 17.75s/it]Evaluating:  20%|██        | 8/40 [03:01<07:06, 13.34s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  22%|██▎       | 9/40 [03:32<09:44, 18.85s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  25%|██▌       | 10/40 [05:03<20:39, 41.30s/it]Evaluating:  28%|██▊       | 11/40 [05:07<14:28, 29.95s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  30%|███       | 12/40 [05:39<14:09, 30.32s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  32%|███▎      | 13/40 [06:49<19:08, 42.53s/it]Evaluating:  35%|███▌      | 14/40 [06:53<13:25, 30.98s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+   [ragas.llms.output_parser] Failed to parse output. Returning None.
+   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  38%|███▊      | 15/40 [08:53<24:04, 57.78s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  40%|████      | 16/40 [11:07<32:17, 80.72s/it]Evaluating:  42%|████▎     | 17/40 [11:12<22:07, 57.71s/it]Evaluating:  45%|████▌     | 18/40 [11:19<15:36, 42.59s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  48%|████▊     | 19/40 [13:39<25:10, 71.94s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  50%|█████     | 20/40 [14:59<24:46, 74.31s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  52%|█████▎    | 21/40 [15:30<19:22, 61.19s/it]Evaluating:  55%|█████▌    | 22/40 [15:38<13:33, 45.18s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  57%|█████▊    | 23/40 [17:15<17:13, 60.79s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  60%|██████    | 24/40 [18:18<16:25, 61.62s/it]Evaluating:  62%|██████▎   | 25/40 [18:28<11:30, 46.06s/it]Evaluating:  65%|██████▌   | 26/40 [18:32<07:47, 33.41s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  68%|██████▊   | 27/40 [19:01<06:58, 32.17s/it]Evaluating:  70%|███████   | 28/40 [19:09<04:57, 24.77s/it]Evaluating:  72%|███████▎  | 29/40 [19:14<03:28, 19.00s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  75%|███████▌  | 30/40 [19:45<03:46, 22.67s/it]Evaluating:  78%|███████▊  | 31/40 [19:50<02:35, 17.33s/it]   [ragas.llms.output_parser] Failed to parse output. Returning None.
+Evaluating:  80%|████████  | 32/40 [20:21<02:51, 21.46s/it]   [ragas.executor] Exception raised in Job[32]: TimeoutError()
+Evaluating:  82%|████████▎ | 33/40 [24:21<10:09, 87.02s/it]Evaluating:  85%|████████▌ | 34/40 [24:26<06:13, 62.23s/it]

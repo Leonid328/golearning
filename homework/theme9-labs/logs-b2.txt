@@ -1,0 +1,44 @@
+=======================================================
+LAB B2: LLM-Judge vs CRM Manager Feedback
+        n_samples=10  corr_threshold=0.75
+=======================================================
+
+🔑 OK: провайдер=ollama, модель=llama3.2:1b готова на http://127.0.0.1:11435
+
+📂 Завантажено 10 пояснень для оцінки
+   🤖 Human scores: симульовані (labeled.json не знайдено)
+
+⏳ LLM-judge ('ollama') оцінює 10 пояснень...
+
+  🟢 [01] 6738-RARQO      judge=0.900  human=0.916  Δ=-0.016  one sentence max ⚠️ ['any invented facts']
+  🟢 [02] 5623-CSXZV      judge=0.900  human=0.940  Δ=-0.040  one sentence max ⚠️ ['any invented facts']
+  🟢 [03] 7525-BQFZN      judge=0.900  human=1.000  Δ=-0.100  one sentence max ⚠️ ['any invented facts']
+  🟢 [04] 6085-DSGVD      judge=0.900  human=0.857  Δ=+0.043  one sentence max ⚠️ ['any invented facts']
+  🟢 [05] 8779-RECBN      judge=0.900  human=0.853  Δ=+0.047  one sentence max ⚠️ ['any invented facts']
+  🟢 [06] 9840-AJABQ      judge=0.900  human=0.767  Δ=+0.133  one sentence max ⚠️ ['any invented facts']
+  🟢 [07] 5886-XIJAE      judge=0.900  human=0.885  Δ=+0.015  one sentence max ⚠️ ['any invented facts']
+  🟢 [08] 1542-HDBWQ      judge=0.900  human=0.832  Δ=+0.068  one sentence max ⚠️ ['any invented facts']
+  🟢 [09] 3670-JTXDK      judge=0.900  human=0.876  Δ=+0.024  one sentence max ⚠️ ['any invented facts']
+  🟢 [10] 8411-FLBRY      judge=0.900  human=0.784  Δ=+0.116  one sentence max ⚠️ ['any invented facts']
+
+📊 Pearson r = nan  →  ⚠️  Потрібна калібрація промпту (r ≤ 0.75)
+
+🚨 Галюцинації виявлено у 10 поясненнях:
+   6738-RARQO: ['any invented facts']
+   5623-CSXZV: ['any invented facts']
+   7525-BQFZN: ['any invented facts']
+   6085-DSGVD: ['any invented facts']
+   8779-RECBN: ['any invented facts']
+   9840-AJABQ: ['any invented facts']
+   5886-XIJAE: ['any invented facts']
+   1542-HDBWQ: ['any invented facts']
+   3670-JTXDK: ['any invented facts']
+   8411-FLBRY: ['any invented facts']
+
+=======================================================
+⚠️  Висновок: додай few-shot приклади у JUDGE_PROMPT
+   або спробуй іншого провайдера (LLM_PROVIDER) як судді
+=======================================================
+
+📊 Графік  : http://localhost:8888/lab_b2_judge_results.png
+📁 CSV     : /app/results/lab_b2_results.csv

@@ -1,0 +1,266 @@
+name: Telco Churn ML Pipeline
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+env:
+  REGISTRY:  ghcr.io
+  IMAGE:     ghcr.io/leonid328/telco-churn-mlops-synthetic-06/churn-api
+  MLFLOW_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  lint-and-test:
+    name: "Lint & Test (quality gate)"
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: flake8 — code style
+        run: flake8 src/ tests/ --max-line-length 100 --extend-ignore=E203
+
+      - name: black — formatting check
+        run: black --check src/ tests/
+
+      - name: mypy — type checking
+        run: mypy src/ --ignore-missing-imports
+
+      - name: pandera — data schema validation
+        run: pytest tests/unit/test_schema.py -v --tb=short
+
+      - name: pytest — unit tests (features + utilities)
+        run: |
+          pytest tests/unit/test_features.py \
+            -v --tb=short \
+            --cov=src/features \
+            --cov-report=xml:coverage-features.xml
+
+      - name: pytest — model quality gate
+        run: |
+          pytest tests/unit/test_model.py \
+            -v --tb=short -m slow \
+            --cov=src/features --cov=src/models \
+            --cov-report=xml:coverage-models.xml \
+            --cov-fail-under=0
+        env:
+          MLFLOW_TRACKING_URI: ${{ env.MLFLOW_URI }}
+
+      - name: Upload coverage reports
+        uses: codecov/codecov-action@v7
+        if: always()
+        with:
+          files: coverage-features.xml,coverage-models.xml
+          fail_ci_if_error: false
+
+  build-and-push:
+    name: "Build & Push Docker image"
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      packages: write
+
+    outputs:
+      image-tag: ${{ steps.meta.outputs.tags }}
+      image-sha: ${{ steps.meta.outputs.version }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=sha,prefix=sha-,format=long
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to:   type=gha,mode=max
+
+  integration-tests:
+    name: "Integration Tests (L1-L3)"
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run API container on runner
+        run: |
+          set -eux
+          IMAGE_TAG="${{ env.IMAGE }}:sha-${{ github.sha }}"
+          echo "Pulling $IMAGE_TAG"
+          docker pull "$IMAGE_TAG"
+          docker rm -f churn-api 2>/dev/null || true
+          docker run -d \
+            --name churn-api \
+            -p 8000:8000 \
+            -e MODEL_URI="${{ secrets.MLFLOW_TRACKING_URI }}" \
+            -e MLFLOW_TRACKING_URI="${{ secrets.MLFLOW_TRACKING_URI }}" \
+            "$IMAGE_TAG"
+          for i in $(seq 1 45); do
+            if curl -sf http://127.0.0.1:8000/health; then
+              echo "API is healthy"
+              curl -s http://127.0.0.1:8000/health || true
+              exit 0
+            fi
+            echo "waiting... ($i)"
+            if [ "$(docker inspect -f '{{.State.Running}}' churn-api 2>/dev/null || echo false)" != "true" ]; then
+              echo "Container is not running"
+              docker ps -a | head -20 || true
+              docker logs churn-api || true
+              exit 1
+            fi
+            sleep 2
+          done
+          echo "API failed to become healthy"
+          docker ps -a | head -20 || true
+          docker logs churn-api || true
+          exit 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "pip"
+
+      - name: Install test dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Smoke test
+        run: pytest tests/smoke/ -v --tb=short
+        env:
+          API_URL: http://127.0.0.1:8000
+
+      - name: Integration tests
+        run: |
+          pytest tests/integration/ -v --tb=short \
+            --junitxml=test-results/integration.xml
+        env:
+          API_URL: http://127.0.0.1:8000
+
+      - name: Upload integration test results
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: integration-test-results
+          path: test-results/
+
+      - name: Stop API container
+        if: always()
+        run: docker rm -f churn-api 2>/dev/null || true
+
+  deploy-production:
+    name: "Deploy to Production (verify on runner)"
+    needs: integration-tests
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull, start, health-check, stop
+        run: |
+          set -eux
+          IMAGE_TAG="${{ env.IMAGE }}:sha-${{ github.sha }}"
+          echo "Deploy verify: $IMAGE_TAG"
+          docker pull "$IMAGE_TAG"
+          docker rm -f churn-api-prod 2>/dev/null || true
+          docker run -d --name churn-api-prod -p 8000:8000 \
+            -e MODEL_PATH=/app/models/churn_model.joblib \
+            "$IMAGE_TAG"
+
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8000/health; then
+              echo ""
+              echo "Production image is healthy"
+              curl -s http://127.0.0.1:8000/health || true
+              docker rm -f churn-api-prod
+              exit 0
+            fi
+            if [ "$(docker inspect -f '{{.State.Running}}' churn-api-prod 2>/dev/null || echo false)" != "true" ]; then
+              echo "Container exited early"
+              docker logs churn-api-prod || true
+              exit 1
+            fi
+            sleep 2
+          done
+          echo "Health check timed out"
+          docker logs churn-api-prod || true
+          docker rm -f churn-api-prod || true
+          exit 1
+
+      - name: Post deployment Discord notification
+        if: always()
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK" ]; then
+            echo "DISCORD_WEBHOOK secret not set — skipping notification"
+            exit 0
+          fi
+          if [ "${{ job.status }}" = "success" ]; then
+            MSG="✅ Production deploy success | sha-${{ github.sha }} | ${{ github.actor }} | ${{ github.ref_name }}"
+          else
+            MSG="❌ Production deploy failure | sha-${{ github.sha }} | ${{ github.actor }} | ${{ github.ref_name }}"
+          fi
+          curl -sf -H "Content-Type: application/json" \
+            -d "{\"content\": \"$MSG\\nRun: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" \
+            "$DISCORD_WEBHOOK"
+          echo "Discord notification sent"

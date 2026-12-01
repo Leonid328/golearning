@@ -1,0 +1,43 @@
+📦 Генеруємо data/telco_customers.csv (~1-2 хв)...
+Генерація: 50,000 клієнтів + 7,500 розмов → data
+Збережено 50,000 клієнтів → data/telco_customers.csv
+
+Churn rate по роках:
+Churn     No    Yes
+Year               
+2023   0.331  0.669
+2024   0.492  0.508
+
+Генерація support conversations...
+Згенеровано та збережено 7,500 розмов → data/support_conversations.csv
+
+Генерація knowledge base...
+Traceback (most recent call last):
+  File "/app/src/generate_dataset_ext.py", line 624, in <module>
+    generate_knowledge_base(output_path)
+  File "/app/src/generate_dataset_ext.py", line 549, in generate_knowledge_base
+    with open(json_path, "w", encoding="utf-8") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'data/knowledge_base.json'
+✅ Готово: data/telco_customers.csv
+✅ data/telco_customers.csv вже існує (50001 рядків)
+🎓 Тренуємо churn_model.pkl (RandomForest, ColumnTransformer)...
+Traceback (most recent call last):
+  File "/opt/mlops-hw/theme9-labs/pipelines/train.py", line 11, in <module>
+    import joblib
+ModuleNotFoundError: No module named 'joblib'
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+/app/pipelines/train.py:56: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+See https://pandas.pydata.org/docs/dev/user_guide/migration.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+  categorical_cols = X.select_dtypes(include=['object']).columns.tolist()
+Training RandomForest in chunks up to 100 trees...
+Accuracy (no mlflow): 0.6826
+Model saved to models/churn_model.pkl
+✅ models/churn_model.pkl готовий
+❌ churn_model.pkl ПОШКОДЖЕНО: No module named 'joblib'
+   → rm models/churn_model.pkl && make -f Makefile.theme9 train-model
+✅ telco_customers.csv валідний: 50000 рядків, 22 колонок
+make: *** [Makefile.theme9:114: verify-artifacts] Error 1

@@ -1,0 +1,5 @@
+mode=NORMAL MODE
+baseline_f1=0.7200
+current_f1=0.9210
+delta=-0.2010
+triggered=False

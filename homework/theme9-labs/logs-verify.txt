@@ -1,0 +1,2 @@
+✅ churn_model.pkl завантажується коректно: Pipeline
+✅ telco_customers.csv валідний: 50000 рядків, 22 колонок

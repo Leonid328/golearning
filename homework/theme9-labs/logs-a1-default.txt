@@ -1,0 +1,40 @@
+=======================================================
+LAB A1: ML Evaluation на Churn Model
+        cost_FP=$10  cost_FN=$300
+=======================================================
+
+📂 Test set: 2000 рядків  | Churn rate: 42.7%
+
+📊 Baseline (t=0.50):
+              precision    recall  f1-score   support
+
+       Loyal       0.95      0.94      0.95      1146
+       Churn       0.93      0.93      0.93       854
+
+    accuracy                           0.94      2000
+   macro avg       0.94      0.94      0.94      2000
+weighted avg       0.94      0.94      0.94      2000
+
+   AUC-ROC: 0.9761
+
+💰 Threshold sweep:
+        t      F1    Prec     Rec    BizCost
+   ─────────────────────────────────────────────
+     0.25  0.8298  0.7139  0.9906 $    5,790 ◄ OPTIMAL
+     0.30  0.8727  0.7896  0.9754 $    8,520
+     0.35  0.8911  0.8330  0.9578 $   12,440
+     0.40  0.9140  0.8840  0.9461 $   14,860
+     0.45  0.9257  0.9105  0.9415 $   15,790
+     0.50  0.9282  0.9255  0.9309 $   18,340
+     0.55  0.9282  0.9336  0.9227 $   20,360
+     0.60  0.9264  0.9398  0.9133 $   22,700
+     0.65  0.9157  0.9429  0.8899 $   28,660
+     0.70  0.8926  0.9498  0.8419 $   40,880
+
+✅ Оптимальний threshold: 0.25 (бізнес-вартість: $5,790)
+🏃 View run lab_a1_threshold_0.25 at: http://mlflow:5000/#/experiments/0/runs/6c9da39e441b45aaa70693f6e59ec8a0
+🧪 View experiment at: http://mlflow:5000/#/experiments/0
+
+📝 MLflow run logged → http://mlflow:5000
+📊 Графік: /app/results/lab_a1_results.png
+   Переглянути: http://localhost:8888/lab_a1_results.png

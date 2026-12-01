@@ -1,0 +1,17 @@
+=======================================================
+LAB A2: Automated Retrain Check  [NORMAL MODE]
+=======================================================
+
+📊 Baseline F1 : 0.7200
+   Current F1  : 0.9210
+   Delta       : -0.2010  (-27.9%)
+   Threshold   : 0.05
+
+✅ Model healthy — no action needed
+   F1 delta -0.2010 в межах допустимого (0.05)
+   Наступна перевірка: завтра 02:00 (cron)
+
+   💡 Запусти lab-a2-drift щоб побачити trigger:
+      docker compose --profile part-a-drift up lab-a2-drift
+
+📁 Метрики: /app/results/lab_a2_normal.txt

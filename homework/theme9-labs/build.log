@@ -1,0 +1,75 @@
+docker compose -f docker-compose.yml -f docker-compose.theme9.yml build lab-setup
+#0 building with "default" instance using docker driver
+
+#1 [lab-setup internal] load build definition from Dockerfile.labs
+#1 transferring dockerfile: 6.38kB done
+#1 DONE 0.0s
+
+#2 [lab-setup internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.0s
+
+#3 [lab-setup internal] load .dockerignore
+#3 transferring context: 1.01kB done
+#3 DONE 0.0s
+
+#4 [lab-setup  1/14] FROM docker.io/library/python:3.11-slim@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535
+#4 resolve docker.io/library/python:3.11-slim@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535 0.0s done
+#4 DONE 0.0s
+
+#5 [lab-setup internal] load build context
+#5 transferring context: 649B done
+#5 DONE 0.0s
+
+#6 [lab-setup  9/14] RUN pip install --no-cache-dir "evidently>=0.4.30,<0.5"
+#6 CACHED
+
+#7 [lab-setup 13/14] RUN mkdir -p /app/results /app/data /app/models
+#7 CACHED
+
+#8 [lab-setup  5/14] RUN pip install --no-cache-dir "numpy>=1.26.0,<2.0"
+#8 CACHED
+
+#9 [lab-setup  7/14] RUN pip install --no-cache-dir "xgboost>=2.0.0,<3.0"
+#9 CACHED
+
+#10 [lab-setup 12/14] COPY labs/ ./labs/
+#10 CACHED
+
+#11 [lab-setup  8/14] RUN pip install --no-cache-dir "joblib>=1.4.0,<2.0" "mlflow>=2.14.0,<3.0" "pandas>=2.2.0,<3.0"
+#11 CACHED
+
+#12 [lab-setup  2/14] RUN apt-get update && apt-get install -y --no-install-recommends     curl     git     && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [lab-setup 10/14] COPY requirements-theme9.txt ./
+#13 CACHED
+
+#14 [lab-setup  3/14] WORKDIR /app
+#14 CACHED
+
+#15 [lab-setup 11/14] RUN pip install --no-cache-dir -r requirements-theme9.txt
+#15 CACHED
+
+#16 [lab-setup  4/14] RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu "torch>=2.2"     || echo "WARNING: CPU-only torch index unreachable, falling back to default PyPI torch (larger image, build continues)"
+#16 CACHED
+
+#17 [lab-setup  6/14] RUN pip install --no-cache-dir "scikit-learn==1.7.2"
+#17 CACHED
+
+#18 [lab-setup 14/14] RUN python -c "from sentence_transformers import SentenceTransformer;     SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')" || true
+#18 CACHED
+
+#19 [lab-setup] exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:23b50aaf8da37c043421d139f55b12cafc9ad7dca6ea4e81bc26f65cc2f11d29 done
+#19 exporting config sha256:da22574924196b509f401b85a94572dcb314cad7104fe694adc8347bae51c6ed done
+#19 exporting attestation manifest sha256:bd9045a40ab10fd2c52ffc2a118607b766e78081c8d90f2dc265326e4e8e294c 0.0s done
+#19 exporting manifest list sha256:1ae7219be7431e36f770ffc9c73285e818a2c2f9c5bb04c528e54f3885ce5947 done
+#19 naming to docker.io/library/tc09-theme9-labs:latest done
+#19 unpacking to docker.io/library/tc09-theme9-labs:latest
+#19 unpacking to docker.io/library/tc09-theme9-labs:latest 48.6s done
+#19 DONE 48.7s
+
+#20 [lab-setup] resolving provenance for metadata file
+#20 DONE 0.0s
+ lab-setup  Built

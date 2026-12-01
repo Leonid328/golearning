@@ -1,0 +1,17 @@
+✅ data/telco_customers.csv вже існує (50001 рядків)
+🎓 Тренуємо churn_model.pkl (RandomForest, ColumnTransformer)...
+Traceback (most recent call last):
+  File "/opt/mlops-hw/theme9-labs/pipelines/train.py", line 11, in <module>
+    import joblib
+ModuleNotFoundError: No module named 'joblib'
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+/app/pipelines/train.py:56: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+See https://pandas.pydata.org/docs/dev/user_guide/migration.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+  categorical_cols = X.select_dtypes(include=['object']).columns.tolist()
+Training RandomForest in chunks up to 100 trees...
+Accuracy (no mlflow): 0.6826
+Model saved to models/churn_model.pkl
+✅ models/churn_model.pkl готовий
